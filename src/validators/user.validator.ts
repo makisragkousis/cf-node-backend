@@ -1,17 +1,17 @@
-import {z} from 'zod';
+import { z } from "zod";
 
 export const addressSchema = z.object({
   area: z.string().optional(),
   street: z.string().optional(),
   number: z.string().optional(),
   po: z.string().optional(),
-  municipality: z.string().optional()
+  municipality: z.string().optional(),
 });
 
 export const phoneSchema = z.object({
   type: z.string().optional(),
-  number: z.string().optional()
-})
+  number: z.string().optional(),
+});
 
 export const createUserSchema = z.object({
   username: z.string().min(6),
@@ -20,8 +20,10 @@ export const createUserSchema = z.object({
   lastname: z.string().optional(),
   email: z.email().optional(),
   address: addressSchema.optional(),
-  phone: phoneSchema.optional(),
-  roles: z.array(z.string()).optional()
-})
+  // θέλει αλλαγή είχαμε phoneSchema.optional() άρα object, θέλει array
+  phone: z.array(phoneSchema.optional()),
+  // phone: phoneSchema.optional(),
+  roles: z.array(z.string()).optional(),
+});
 
-export const updateUserSchema = createUserSchema.partial()
+export const updateUserSchema = createUserSchema.partial();
